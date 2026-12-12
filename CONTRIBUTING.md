@@ -113,7 +113,7 @@ check a pull request must pass, as named stages:
 | Stage | What it runs |
 |---|---|
 | `fmt`, `clippy`, `test`, `doc` | the four commands above |
-| `release-config` | `crates/xalen-python/tests/test_build_config.py` (pytest) and `crates/xalen-node/__test__/platform-matrix.test.mjs` (node) |
+| `release-config` | `crates/xalen-python/tests/test_build_config.py` (pytest) and `crates/xalen-node/__test__/platform-matrix.test.mjs` and `plugins/manifests.test.mjs` (node) |
 | `attribution` | `scripts/repo-policy/check-attribution.sh` over the commits in `origin/main..HEAD` (skipped when that range is empty) |
 | `commercial-clean` | `scripts/repo-policy/check-commercial-clean.sh`: no published crate links the non-commercial Hipparcos data |
 | `audit` | `cargo audit` against the RustSec advisory database |
@@ -121,6 +121,7 @@ check a pull request must pass, as named stages:
 | `wasm` | `wasm-pack build --target web` in `crates/xalen-wasm` |
 | `python-binding` | `maturin build` in `crates/xalen-python` |
 | `node-binding` | `npm ci`, `npm run build:debug` and `npm test` in `crates/xalen-node` |
+| `mcp-server` | `npm ci` and `npm test` in `integrations/ephemeris-mcp` |
 | `harness` | the accuracy harness in `validation/` against a `pyswisseph` oracle |
 
 Each stage prints its name and `OK`, `FAIL` or `SKIPPED` with the reason; the
@@ -141,7 +142,7 @@ bash scripts/gate.sh --list                # the stage names
 ```
 
 `--quick` leaves out the heavy stages (`audit`, `de440`, `wasm`,
-`python-binding`, `node-binding`, `harness`). The gate installs the tools it
+`python-binding`, `node-binding`, `mcp-server`, `harness`). The gate installs the tools it
 needs and the host lacks (pytest, cargo-audit, wasm-pack, maturin,
 `pyswisseph`) into a temporary directory (`GATE_TOOLS` to reuse one), and keeps
 the DE440 kernel in `~/.cache/xalen-gate` (`GATE_CACHE`). `pyswisseph`, the

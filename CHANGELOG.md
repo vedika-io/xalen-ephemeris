@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Assistant plugin for Claude Code, Codex and Grok Build** (`plugins/xalen-ephemeris`), with a local MCP
+  server (`integrations/ephemeris-mcp`, npm `@xalen/ephemeris-mcp` 0.1.0) for planet positions, birth charts,
+  panchang, Vimshottari dasha, divisional charts and Ashtakoota matching. No API key and no network connection
+  at run time.
+
 **Thank you** to [Vidy Atreya Uppaluru](https://github.com/vauppaluru-ctrl)
 for reporting that Shadbala had only seven of the nine Kala Bala parts
 ([#46](https://github.com/vedika-io/xalen-ephemeris/issues/46)).

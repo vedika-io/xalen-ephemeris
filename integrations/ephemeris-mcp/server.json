@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vedika-io/xalen-ephemeris",
+  "title": "XALEN Ephemeris",
+  "description": "Offline planet positions, birth charts, panchang, dasha and matching. No API key.",
+  "repository": {
+    "url": "https://github.com/vedika-io/xalen-ephemeris",
+    "source": "github",
+    "subfolder": "integrations/ephemeris-mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@xalen/ephemeris-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

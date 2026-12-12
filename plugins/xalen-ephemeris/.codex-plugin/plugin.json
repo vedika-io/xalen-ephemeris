@@ -1,0 +1,30 @@
+{
+  "name": "xalen-ephemeris",
+  "version": "0.1.0",
+  "description": "Planet positions, birth charts, panchang, dasha and matching, calculated on your machine with XALEN Ephemeris. No API key.",
+  "author": { "name": "XALEN Technology Pvt Ltd", "url": "https://xalen.io" },
+  "homepage": "https://github.com/vedika-io/xalen-ephemeris",
+  "repository": "https://github.com/vedika-io/xalen-ephemeris",
+  "license": "Apache-2.0",
+  "keywords": ["ephemeris", "astronomy", "astrology", "jyotish", "panchang", "swiss-ephemeris-alternative"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "XALEN Ephemeris",
+    "shortDescription": "Exact sky calculations on your machine, no API key.",
+    "longDescription": "Planet positions, birth charts, panchang, Vimshottari dasha, divisional charts and Ashtakoota matching, calculated locally with the open source XALEN Ephemeris engine. Also guides moving Python code from pyswisseph.",
+    "developerName": "XALEN Technology Pvt Ltd",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://github.com/vedika-io/xalen-ephemeris",
+    "privacyPolicyURL": "https://xalen.io/privacy",
+    "termsOfServiceURL": "https://xalen.io/terms",
+    "defaultPrompt": [
+      "Cast a sidereal birth chart for 15 June 1990, 2:30 pm, Delhi.",
+      "What is the panchang for tomorrow at 6 am in Mumbai?",
+      "Move my pyswisseph code to XALEN Ephemeris."
+    ],
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  }
+}
