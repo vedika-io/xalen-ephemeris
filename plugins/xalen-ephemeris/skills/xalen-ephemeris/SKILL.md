@@ -63,7 +63,7 @@ print(xx[0], ascmc[0])                     # Moon longitude, ascendant
 use xalen_ephemeris::ayanamsa::Ayanamsa;
 use xalen_ephemeris::coords::RAD_TO_DEG;
 use xalen_ephemeris::ephem::{Almanac, Body};
-use xalen_ephemeris::time::{calendar_to_jd, CalendarSystem};
+use xalen_ephemeris::time::{calendar_to_jd, CalendarSystem, JulianDay};
 use xalen_ephemeris::vedic::nakshatra::Nakshatra;
 
 fn main() {
