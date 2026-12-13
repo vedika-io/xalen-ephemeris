@@ -32,7 +32,7 @@ then install **XALEN Ephemeris** from `/plugins`.
 Grok Build:
 
 ```
-grok plugin install vedika-io/xalen-ephemeris#plugins/xalen-ephemeris
+grok plugin install vedika-io/xalen-ephemeris#plugins/xalen-ephemeris --trust
 ```
 
 ## Try it
