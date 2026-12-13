@@ -105,6 +105,11 @@ exclude = [
     ".github/",
     ".githooks/",
     "scripts/",
+    # The assistant plugins and their local server, published separately.
+    ".agents/",
+    ".claude-plugin/",
+    "integrations/",
+    "plugins/",
     "tools/",
     # Reads the binding crates' sources, which are not in this package.
     "tests/binding_ids.rs",

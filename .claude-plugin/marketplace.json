@@ -1,0 +1,14 @@
+{
+  "name": "xalen",
+  "owner": { "name": "XALEN Technology Pvt Ltd", "url": "https://xalen.io" },
+  "description": "Plugins from XALEN.",
+  "plugins": [
+    {
+      "name": "xalen-ephemeris",
+      "source": "./plugins/xalen-ephemeris",
+      "description": "Planet positions, birth charts, panchang, dasha and matching, calculated on your machine. No API key.",
+      "category": "development",
+      "keywords": ["ephemeris", "astronomy", "astrology"]
+    }
+  ]
+}

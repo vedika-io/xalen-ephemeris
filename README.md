@@ -200,6 +200,11 @@ are `Send + Sync`. Core crates target `wasm32-unknown-unknown`, DE440 stacks on
 top of VSOP87 with automatic body and epoch fallback, and all data types derive
 `Serialize` / `Deserialize`.
 
+## AI assistants
+
+A plugin for Claude Code, Codex and Grok Build adds local ephemeris tools and two guides (no API key). See
+[plugins/xalen-ephemeris](plugins/xalen-ephemeris/README.md).
+
 ## Building
 
 ```bash

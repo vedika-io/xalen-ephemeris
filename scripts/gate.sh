@@ -17,7 +17,8 @@
 #   test              cargo test --workspace --exclude xalen-python
 #   doc               cargo doc --no-deps --workspace --exclude xalen-python
 #   release-config    crates/xalen-python/tests/test_build_config.py (pytest) and
-#                     crates/xalen-node/__test__/platform-matrix.test.mjs (node)
+#                     crates/xalen-node/__test__/platform-matrix.test.mjs and
+#                     plugins/manifests.test.mjs (node)
 #   attribution       scripts/repo-policy/check-attribution.sh over the commits in
 #                     <base>..HEAD (base: origin/main); skipped when that range is
 #                     empty or the base is not in this checkout. With --pr-text
@@ -32,6 +33,7 @@
 #   python-binding    maturin build in crates/xalen-python        [heavy]
 #   node-binding      npm ci, npm run build:debug and npm test in
 #                     crates/xalen-node                           [heavy]
+#   mcp-server        npm ci and npm test in integrations/ephemeris-mcp  [heavy]
 #   harness           validation accuracy harness: pyswisseph generates an oracle
 #                     of N charts, xalen-validation compares XALEN against it and
 #                     fails past 0.1 deg                          [heavy]
@@ -74,8 +76,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT" || exit 2
 
 STAGES=(fmt clippy test doc release-config attribution commercial-clean
-  audit de440 wasm python-binding node-binding harness)
-HEAVY=" audit de440 wasm python-binding node-binding harness "
+  audit de440 wasm python-binding node-binding mcp-server harness)
+HEAVY=" audit de440 wasm python-binding node-binding mcp-server harness "
 
 usage() {
   awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
@@ -158,7 +160,7 @@ need_version() { # need_version <tool> <minimum> <check command...>
 need_version python3 3.10 \
   python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'
 case "$SKIP" in
-  *" release-config "*) case "$SKIP" in *" node-binding "*) NEED_NODE=0 ;; *) NEED_NODE=1 ;; esac ;;
+  *" release-config "*) case "$SKIP" in *" node-binding "*" mcp-server "* | *" mcp-server "*" node-binding "*) NEED_NODE=0 ;; *) NEED_NODE=1 ;; esac ;;
   *) NEED_NODE=1 ;;
 esac
 if [ "$NEED_NODE" -eq 1 ]; then
@@ -216,6 +218,7 @@ stage_release_config() {
   PYTHONPATH="$TOOLS/py" python3 -m pytest -q \
     crates/xalen-python/tests/test_build_config.py || rc=1
   node --test crates/xalen-node/__test__/platform-matrix.test.mjs || rc=1
+  node --test plugins/manifests.test.mjs || rc=1
   return $rc
 }
 
@@ -338,6 +341,10 @@ oracle_python() {
   "$py" -m pip install --quiet --disable-pip-version-check --target "$TOOLS/py2" \
     pyswisseph >&2 || return 1
   echo "$py $TOOLS/py2"
+}
+
+stage_mcp_server() {
+  (cd integrations/ephemeris-mcp && npm ci --no-audit --no-fund && npm test)
 }
 
 stage_harness() {

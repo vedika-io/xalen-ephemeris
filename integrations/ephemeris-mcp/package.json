@@ -1,0 +1,53 @@
+{
+  "name": "@xalen/ephemeris-mcp",
+  "version": "0.1.0",
+  "description": "Offline MCP server for XALEN Ephemeris: planet positions, birth charts, panchang, dasha, divisional charts and compatibility. No API key, no network.",
+  "type": "module",
+  "bin": {
+    "xalen-ephemeris-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "lib",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "@xalen/wasm": "0.7.0",
+    "zod": "4.6.7"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ephemeris",
+    "astronomy",
+    "astrology",
+    "jyotish",
+    "panchang",
+    "birth-chart",
+    "offline"
+  ],
+  "author": "XALEN Technology Pvt Ltd",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vedika-io/xalen-ephemeris.git",
+    "directory": "integrations/ephemeris-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/vedika-io/xalen-ephemeris/issues"
+  },
+  "homepage": "https://github.com/vedika-io/xalen-ephemeris/tree/main/integrations/ephemeris-mcp#readme",
+  "mcpName": "io.github.vedika-io/xalen-ephemeris",
+  "publishConfig": {
+    "access": "public"
+  }
+}

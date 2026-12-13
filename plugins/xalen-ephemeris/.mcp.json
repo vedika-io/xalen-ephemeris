@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xalen-ephemeris": {
+      "command": "npx",
+      "args": ["-y", "@xalen/ephemeris-mcp@0.1.0"]
+    }
+  }
+}

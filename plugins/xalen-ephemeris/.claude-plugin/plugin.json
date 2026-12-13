@@ -1,0 +1,31 @@
+{
+  "name": "xalen-ephemeris",
+  "version": "0.1.0",
+  "description": "Planet positions, birth charts, panchang, dasha and matching, calculated on your machine with XALEN Ephemeris. No API key.",
+  "author": {
+    "name": "XALEN Technology Pvt Ltd",
+    "url": "https://xalen.io"
+  },
+  "homepage": "https://github.com/vedika-io/xalen-ephemeris",
+  "repository": "https://github.com/vedika-io/xalen-ephemeris",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ephemeris",
+    "astronomy",
+    "astrology",
+    "jyotish",
+    "panchang",
+    "swiss-ephemeris-alternative"
+  ],
+  "displayName": "XALEN Ephemeris",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/vedika-io/xalen-ephemeris/blob/main/plugins/xalen-ephemeris/README.md",
+  "supportUrl": "https://github.com/vedika-io/xalen-ephemeris/issues",
+  "privacyPolicyUrl": "https://xalen.io/privacy",
+  "termsOfServiceUrl": "https://xalen.io/terms",
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}
